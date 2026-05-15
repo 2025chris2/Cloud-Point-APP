@@ -1,0 +1,68 @@
+﻿:root {
+  --bg: #0b1020;
+  --panel: #111827;
+  --panel-strong: #0f172a;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --accent: #3b82f6;
+  --accent-2: #22c55e;
+  --danger: #ef4444;
+  --border: rgba(148, 163, 184, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif;
+  background: radial-gradient(circle at top left, #1e293b 0%, #0b1020 40%, #0b1020 100%);
+  color: var(--text);
+}
+
+/* Potree CSS sets body overflow:hidden; force page scrolling for app layout. */
+html,
+body {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+
+#app {
+  min-height: 100vh;
+  padding: 18px;
+}
+
+.page {
+  display: grid;
+  grid-template-columns: 280px 1fr 320px;
+  gap: 18px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.section-title {
+  font-size: 14px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.toolbar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 1200px) {
+  .page {
+    grid-template-columns: 1fr;
+  }
+}

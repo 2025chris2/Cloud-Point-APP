@@ -1,0 +1,43 @@
+# IDE
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+*.out
+*.err
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/dist_*/
+frontend/.npm-cache/
+
+# Backend
+backend/target/
+backend/.idea/
+backend/*.iml
+
+# Maven local repos
+m2fresh/
+m2repo/
+m2repo2/
+m2repo3/
+
+# Third-party binaries (downloaded tools)
+AdaptiveSolvers.x64/
+CloudCompare_v2.14.alpha_bin_x64/
+PotreeConverter/
+
+# Data & temp
+data/
+testdata/
+_docx_tmp/
+_docx_tmp.zip
+
+# Temp verify dirs
+verify-dist-*/

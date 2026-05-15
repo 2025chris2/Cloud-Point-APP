@@ -1,0 +1,81 @@
+﻿server:
+  port: 8081
+
+app:
+  security:
+    jwt-secret: "pointcloud-web-jwt-secret-key-change-this-please-2026-02-24"
+    jwt-expire-minutes: 10080
+  storage:
+    base-path: E:\WEBAPPCODE\data
+    potree-path: E:\WEBAPPCODE\data\potree
+    cloudcompare-path: E:\WEBAPPCODE\data\cc_tasks
+    poisson-path: E:\WEBAPPCODE\data\poisson
+  cloudcompare:
+    enabled: true
+    bin: E:\WEBAPPCODE\CloudCompare_v2.14.alpha_bin_x64\CloudCompare.exe
+    work-path: E:\WEBAPPCODE\data\cc_tasks
+  potree:
+    mode: converter
+    converter-bin: E:\WEBAPPCODE\PotreeConverter\PotreeConverter_1.7_windows_x64\PotreeConverter.exe
+    extra-args: ""
+    generate-page: false
+  poisson:
+    bin: E:\WEBAPPCODE\AdaptiveSolvers.x64\PoissonRecon.exe
+    extra-args: "--depth 10 --samplesPerNode 1.0 --pointWeight 4"
+  grpc:
+    mode: stub
+    algorithm-service:
+      host: localhost
+      port: 50051
+  ai:
+    deepseek:
+      api-key: "sk-62a3e0694c064b8a8a3785ea3d3ebe10"
+      base-url: "https://api.deepseek.com"
+      model: "deepseek-chat"
+      temperature: 0.7
+      max-tokens: 1024
+      timeout-ms: 60000
+      system-prompt: ""
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/pointcloud?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  mail:
+    host: smtp.163.com
+    port: 465
+    username: tzltangzilong2023@163.com
+    password: LHfPfmw3SryQ2X6q
+    protocol: smtp
+    default-encoding: UTF-8
+    properties:
+      mail:
+        smtp:
+          auth: true
+          ssl:
+            enable: true
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+  servlet:
+    multipart:
+      max-file-size: 2048MB
+      max-request-size: 2048MB
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "health,info"
+  health:
+    mail:
+      enabled: false
